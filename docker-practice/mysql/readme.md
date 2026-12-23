@@ -1,23 +1,20 @@
 # MySQL with persistent data
 
-Run MySQL in Docker, create a sample `shop_db` database, then remove and recreate the container to verify the data survives. The `data` directory is bind-mounted to MySQL's data directory.
+From this directory, start MySQL with the command from [`commands.txt`](commands.txt):
 
 ```bash
-docker run -d --name sreejit-mysql \
-  -e MYSQL_ROOT_PASSWORD='choose-a-password' \
+docker run --name sreejit-mysql \
+  -e MYSQL_ROOT_PASSWORD=s2d3s2d3 \
   -v "$PWD/data:/var/lib/mysql" \
   -p 3306:3306 mysql:latest
-
-  
-mysql -h 127.0.0.1 -P 3306 -u root -p
 ```
 
-In the MySQL prompt, run the SQL in [`commands.txt`](commands.txt). Then verify persistence:
+This runs in the foreground; connect from another terminal:
 
 ```bash
-docker rm -f sreejit-mysql
-# Repeat the docker run command above with the same data directory and password.
 mysql -h 127.0.0.1 -P 3306 -u root -p
 ```
 
-Run `SELECT * FROM shop_db.products;` to confirm the rows remain. Keep `data/`; removing the container does not remove this mounted data. Port `3306` is published for connections from the host.
+Run the SQL in `commands.txt`, remove the container with `docker rm -f sreejit-mysql`, then repeat the `docker run` and connection commands. Check `SELECT * FROM shop_db.products;` to confirm the data remains.
+
+Flags: `docker run` creates and starts a container; `--name` names it; `-e` sets the initial root password; `-v` bind-mounts the host `data/` directory at MySQL's data path; `-p` publishes container port 3306 on host port 3306. `mysql -h`, `-P`, and `-u` select the host, port, and user; `-p` prompts for the password. `docker rm -f` forcibly removes the container, not the mounted host data.

@@ -1,0 +1,18 @@
+
+1)  Start mysql container, by pulling mysql image, and do port forwarding on port 3306
+
+    docker run --name sreejit-mysql -e MYSQL_ROOT_PASSWORD=s2d3s2d3 -v "/Users/sreejitchakraborty/Documents/personal projects/docker-kubernetes-practice/docker-practice/mysql2/data:/var/lib/mysql" --volume "/Users/sreejitchakraborty/Documents/personal projects/docker-kubernetes-practice/docker-practice/mysql2/:/docker-entrypoint-initdb.d" -p 3306:3306 mysql:latest
+
+2)  Connect to same mysql using local computer
+
+    mysql -h 127.0.0.1 -P 3306 -u root -p
+ 
+3)  Run sql
+
+    SELECT * FROM products; -- see that we have 2 rows
+
+4)  Remove container 
+
+    docker rm -f sreejit-mysql
+
+5)  Repeat step 1 and 2 , then do  "select * from shop_db.products", and verify that data is still present
